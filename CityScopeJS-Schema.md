@@ -2,22 +2,16 @@
 
 ## `geogrid:geojson`
 Minimal data for initiation is a valid GeoJson `FeatureCollection` of at least one `Polygon` feature. 
+Ideally, this field should be read once on init, due to its size and static state. User should not iterate over it.  
 
 ```
 {
   "type": "FeatureCollection",
   "properties": {
     "header": {},
-```
-____________________
-**optional fields**
-```
-    "TUI_mapping": {"125":"1","146":"2"},
-    "interactive_mapping": {"1245":"1","1472":"2"}
+    "interactive_mapping": {"1245":{"TUI":"1"},"1472":{"WEB":"1"}}
   },
-```
-____________________
-```
+
   "features": [
     {
       "type": "Feature",
@@ -53,3 +47,8 @@ ____________________
   ]
 }
 ```
+
+
+**optional fields**
+
+`interactive_mapping`: maps the grid cells that are interactable via the HCI/TUI CityScope interface or web/mobile UI. This allow mixing of different interactions without overwriting. Format {"__feature_number__":{"TUI":"__TUI_CELL_NUMBER__"},"__feature_number__":{"WEB":"__WEB_INTERACTION_CELL_NUMBER__"}} 
