@@ -1,4 +1,6 @@
 # Data Requirements 
+
+## `geogrid:geojson`
 Minimal data for initiation is a valid GeoJson `FeatureCollection` of at least one `Polygon` feature. 
 
 ```
